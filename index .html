@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SonoWave Rx — خطة بناء النموذج الأولي MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg-0: #07090d;
+  --bg-1: #0e1218;
+  --bg-2: #161b24;
+  --line: #1f2632;
+  --line-2: #2a3342;
+  --text-0: #e8ecf2;
+  --text-1: #a8b1be;
+  --text-2: #6b7686;
+  --cyan: #4dd4f7;
+  --cyan-dim: #1a6f87;
+  --amber: #ffb547;
+  --amber-dim: #7a4c12;
+  --lime: #b4f04a;
+  --lime-dim: #4a6618;
+  --red: #ff5c7c;
+  --violet: #b794ff;
+}
+html, body {
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+.mono { font-family: 'JetBrains Mono', monospace; }
+.kufi { font-family: 'Reem Kufi', sans-serif; letter-spacing: -0.01em; }
+
+/* Background grid */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(77, 212, 247, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77, 212, 247, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at top left, rgba(77, 212, 247, 0.08), transparent 50%),
+              radial-gradient(ellipse at bottom right, rgba(183, 148, 255, 0.06), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== HEADER ===== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(20px);
+  background: rgba(7, 9, 13, 0.7);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-mark::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  background: var(--bg-0);
+  border-radius: 5px;
+}
+.brand-mark svg {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+}
+.brand-text { display: flex; flex-direction: column; }
+.brand-text strong { font-family: 'Reem Kufi', sans-serif; font-size: 16px; letter-spacing: 0.02em; }
+.brand-text span { font-size: 11px; color: var(--text-2); font-family: 'JetBrains Mono', monospace; }
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-1);
+}
+.status-pill .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 10px var(--lime);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ===== HERO ===== */
+.hero {
+  padding: 80px 0 60px;
+  position: relative;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 100px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  margin-bottom: 24px;
+  background: rgba(77, 212, 247, 0.05);
+}
+.hero-eyebrow::before {
+  content: '◆';
+  font-size: 8px;
+}
+.hero h1 {
+  font-family: 'Reem Kufi', sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+.hero h1 .accent {
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero p {
+  font-size: 18px;
+  color: var(--text-1);
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+.hero-stat {
+  padding: 20px;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-stat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--cyan);
+  opacity: 0.5;
+}
+.hero-stat .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.hero-stat .value {
+  font-family: 'Reem Kufi', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-0);
+}
+.hero-stat .unit {
+  font-size: 14px;
+  color: var(--text-1);
+  margin-right: 4px;
+}
+
+/* ===== SECTIONS ===== */
+section {
+  padding: 80px 0;
+  position: relative;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--cyan);
+  padding: 4px 10px;
+  background: rgba(77, 212, 247, 0.1);
+  border: 1px solid var(--cyan-dim);
+  border-radius: 6px;
+}
+.section-head h2 {
+  font-family: 'Reem Kufi', sans-serif;
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.section-head p {
+  width: 100%;
+  color: var(--text-1);
+  font-size: 16px;
+  max-width: 720px;
+}
+
+/* ===== PHASE TIMELINE ===== */
+.phases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.phase-card {
+  padding: 24px;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.phase-card:hover {
+  border-color: var(--cyan-dim);
+  transform: translateY(-2px);
+}
+.phase-card.active {
+  border-color: var(--cyan);
+  background: linear-gradient(180deg, rgba(77, 212, 247, 0.06), var(--bg-1));
+}
+.phase-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-2);
+  margin-bottom: 12px;
+}
+.phase-title {
+  font-family: 'Reem Kufi', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.phase-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+.phase-desc {
+  font-size: 13px;
+  color: var(--text-1);
+  line-height: 1.6;
+}
+
+/* ===== COMPONENTS TABLE ===== */
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.part {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.part::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(77, 212, 247, 0.15), transparent);
+  pointer-events: none;
+}
+.part-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  font-size: 22px;
+}
+.part-name {
+  font-family: 'Reem Kufi', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.part-model {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  margin-bottom: 10px;
+}
+.part-spec {
+  font-size: 13px;
+  color: var(--text-1);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.part-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--amber);
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-2);
+}
+
+/* ===== SIMULATION ===== */
+.sim-container {
+  background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  border: 1px solid var(--line-2);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 24px;
+}
+.sim-header {
+  padding: 16px 24px;
+  background: var(--bg-0);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sim-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text-1);
+}
+.sim-title::before {
+  content: '●';
+  color: var(--lime);
+  animation: pulse 2s infinite;
+}
+.sim-controls {
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  padding: 8px 16px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  color: var(--text-0);
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn:hover { background: var(--line); border-color: var(--cyan-dim); }
+.btn.primary {
+  background: var(--cyan);
+  color: var(--bg-0);
+  border-color: var(--cyan);
+  font-weight: 700;
+}
+.btn.primary:hover { background: #6ddef9; }
+.btn.danger {
+  background: rgba(255, 92, 124, 0.15);
+  color: var(--red);
+  border-color: rgba(255, 92, 124, 0.3);
+}
+
+.sim-body {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  min-height: 480px;
+}
+@media (max-width: 900px) {
+  .sim-body { grid-template-columns: 1fr; }
+}
+.sim-main {
+  padding: 24px;
+  border-left: 1px solid var(--line);
+}
+.sim-side {
+  padding: 24px;
+  background: rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* EEG canvas */
+.eeg-block {
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.eeg-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+.eeg-label .channel {
+  color: var(--cyan);
+}
+.eeg-label .freq {
+  color: var(--text-1);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100px;
+}
+
+/* Decision panel */
+.decision-panel {
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.decision-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  border-bottom: 1px dashed var(--line);
+}
+.decision-row:last-child { border-bottom: none; }
+.decision-row .key { color: var(--text-2); }
+.decision-row .val { color: var(--text-0); font-weight: 500; }
+.decision-row .val.fire { color: var(--amber); }
+.decision-row .val.ok { color: var(--lime); }
+.decision-row .val.warn { color: var(--red); }
+
+/* Transducer visualization */
+.transducer-vis {
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+.transducer-vis-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+.brain-svg {
+  width: 100%;
+  height: 170px;
+}
+.beam-cone {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.5;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.beam-cone.active { opacity: 1; animation: beamPulse 0.8s ease-out; }
+@keyframes beamPulse {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+.focal-point {
+  fill: var(--amber);
+  opacity: 0;
+}
+.focal-point.active {
+  animation: focalGlow 0.8s ease-out;
+}
+@keyframes focalGlow {
+  0% { opacity: 0; r: 2; }
+  50% { opacity: 1; r: 8; }
+  100% { opacity: 0.4; r: 5; }
+}
+
+/* Logs */
+.logs {
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column-reverse;
+}
+.log-line {
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  color: var(--text-1);
+  display: flex;
+  gap: 8px;
+}
+.log-line .ts { color: var(--text-2); }
+.log-line .tag { font-weight: 700; }
+.log-line .tag.eeg { color: var(--cyan); }
+.log-line .tag.dec { color: var(--violet); }
+.log-line .tag.fire { color: var(--amber); }
+.log-line .tag.ok { color: var(--lime); }
+.log-line .tag.err { color: var(--red); }
+
+/* Metric tiles */
+.metric-tile {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+.metric-tile .m-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+.metric-tile .m-val {
+  font-family: 'Reem Kufi', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-0);
+}
+.metric-tile .m-val small {
+  font-size: 12px;
+  color: var(--text-1);
+  font-weight: 400;
+  margin-right: 4px;
+}
+.metrics-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Slider */
+.slider-block {
+  background: var(--bg-2);
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.slider-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+.slider-row .label { color: var(--text-2); }
+.slider-row .val { color: var(--amber); font-weight: 700; }
+input[type="range"] {
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--line);
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--cyan);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 12px var(--cyan-dim);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--cyan);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+/* ===== ARCHITECTURE DIAGRAM ===== */
+.arch-diagram {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 32px;
+  overflow-x: auto;
+}
+.arch-flow {
+  display: flex;
+  gap: 16px;
+  min-width: 800px;
+  align-items: stretch;
+}
+.arch-node {
+  flex: 1;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  padding: 20px 16px;
+  position: relative;
+  text-align: center;
+}
+.arch-node.cyan { border-color: var(--cyan-dim); background: linear-gradient(180deg, rgba(77, 212, 247, 0.08), var(--bg-2)); }
+.arch-node.violet { border-color: rgba(183, 148, 255, 0.4); background: linear-gradient(180deg, rgba(183, 148, 255, 0.08), var(--bg-2)); }
+.arch-node.amber { border-color: var(--amber-dim); background: linear-gradient(180deg, rgba(255, 181, 71, 0.08), var(--bg-2)); }
+.arch-node.lime { border-color: var(--lime-dim); background: linear-gradient(180deg, rgba(180, 240, 74, 0.08), var(--bg-2)); }
+
+.arch-node-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+.arch-node-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+.arch-node-name {
+  font-family: 'Reem Kufi', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.arch-node-tech {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-1);
+}
+.arch-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--text-2);
+  font-size: 24px;
+}
+
+/* ===== PHANTOM/TEST SECTION ===== */
+.test-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 800px) {
+  .test-grid { grid-template-columns: 1fr; }
+}
+.test-card {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+}
+.test-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.test-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.test-badge.phase1 { background: rgba(180, 240, 74, 0.15); color: var(--lime); border: 1px solid var(--lime-dim); }
+.test-badge.phase2 { background: rgba(255, 181, 71, 0.15); color: var(--amber); border: 1px solid var(--amber-dim); }
+.test-card h3 {
+  font-family: 'Reem Kufi', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+.test-steps {
+  list-style: none;
+  counter-reset: stepCounter;
+}
+.test-steps li {
+  counter-increment: stepCounter;
+  padding: 12px 0 12px 0;
+  padding-right: 36px;
+  position: relative;
+  font-size: 14px;
+  color: var(--text-1);
+  border-bottom: 1px dashed var(--line);
+}
+.test-steps li:last-child { border-bottom: none; }
+.test-steps li::before {
+  content: counter(stepCounter);
+  position: absolute;
+  right: 0;
+  top: 12px;
+  width: 24px;
+  height: 24px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+}
+
+/* Phantom beam viz */
+.phantom-viz {
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+/* ===== COST ===== */
+.cost-wrap {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.cost-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 16px;
+  padding: 16px 24px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.cost-row:last-child { border-bottom: none; }
+.cost-row.total {
+  background: linear-gradient(90deg, rgba(77, 212, 247, 0.1), transparent);
+  font-family: 'Reem Kufi', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+.cost-row .item { color: var(--text-0); }
+.cost-row .price-usd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text-1);
+  min-width: 120px;
+  text-align: left;
+}
+.cost-row .price-sar {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--amber);
+  min-width: 140px;
+  text-align: left;
+}
+.cost-row.total .price-sar { color: var(--cyan); font-size: 18px; }
+
+/* ===== ROADMAP ===== */
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  position: relative;
+}
+.roadmap-item {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  position: relative;
+}
+.roadmap-item .week {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+.roadmap-item h4 {
+  font-family: 'Reem Kufi', sans-serif;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.roadmap-item p {
+  font-size: 12px;
+  color: var(--text-1);
+  line-height: 1.6;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 60px 0 40px;
+  border-top: 1px solid var(--line);
+  margin-top: 80px;
+  text-align: center;
+}
+footer .arkane {
+  font-family: 'Reem Kufi', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+}
+footer p {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+/* Disclaimer */
+.disclaimer {
+  background: rgba(255, 181, 71, 0.05);
+  border: 1px solid var(--amber-dim);
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 13px;
+  color: var(--amber);
+  margin: 24px 0;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.disclaimer::before { content: '⚠'; font-size: 18px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4dd4f7" stroke-width="2">
+          <path d="M3 12 Q 6 6 9 12 T 15 12 T 21 12"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>SonoWave Rx</strong>
+        <span>MVP_BUILD_PLAN v1.0</span>
+      </div>
+    </div>
+    <div class="status-pill">
+      <div class="dot"></div>
+      <span>ARKANE AI · LIVE DEMO</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">CLOSED-LOOP NEUROMODULATION · MVP BLUEPRINT</div>
+    <h1>
+      من فكرة إلى نموذج أولي وظيفي<br>
+      <span class="accent">في 12 أسبوع.</span>
+    </h1>
+    <p>
+      وثيقة تفاعلية تشرح بالخطوات والرسوم كيف يُبنى النموذج الأولي لجهاز
+      SonoWave Rx — نظام تحفيز عصبي بالموجات فوق الصوتية المركّزة يعمل بحلقة قرار مغلقة مع EEG.
+      جميع البيانات في المحاكاة أدناه وهمية لأغراض العرض فقط.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="label">PHASES</div>
+        <div class="value">5</div>
+      </div>
+      <div class="hero-stat">
+        <div class="label">TIMELINE</div>
+        <div class="value">12<span class="unit">أسبوع</span></div>
+      </div>
+      <div class="hero-stat">
+        <div class="label">BUDGET</div>
+        <div class="value">55K<span class="unit">ر.س</span></div>
+      </div>
+      <div class="hero-stat">
+        <div class="label">LATENCY</div>
+        <div class="value">&lt;200<span class="unit">ms</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASES -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">01 / المسار</div>
+      <h2>خمس مراحل لبناء النموذج الأولي</h2>
+      <p>كل مرحلة تنتهي بإثبات قابل للقياس قبل الانتقال للمرحلة التي تليها.</p>
+    </div>
+    <div class="phases">
+      <div class="phase-card active">
+        <div class="phase-num">PHASE_01</div>
+        <div class="phase-title">تجميع المكوّنات</div>
+        <div class="phase-meta">أسبوع 1–2 · تجهيز</div>
+        <div class="phase-desc">شراء المحوّل، المضخّم، OpenBCI، والمولّد. توصيل المعمل الأولي.</div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">PHASE_02</div>
+        <div class="phase-title">معايرة المحوّل</div>
+        <div class="phase-meta">أسبوع 3–4 · صوتيات</div>
+        <div class="phase-desc">قياس البؤرة بـ Hydrophone وضبط الضغط والتركيز ضمن ±1mm.</div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">PHASE_03</div>
+        <div class="phase-title">بناء الحلقة المغلقة</div>
+        <div class="phase-meta">أسبوع 5–7 · برمجة</div>
+        <div class="phase-desc">دمج قراءة EEG مع منطق القرار وتشغيل المحوّل بزمن &lt; 200ms.</div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">PHASE_04</div>
+        <div class="phase-title">اختبار Phantom</div>
+        <div class="phase-meta">أسبوع 8–9 · معمل</div>
+        <div class="phase-desc">إثبات دقة التركيز وتكرار الأداء على نموذج هلامي للدماغ.</div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">PHASE_05</div>
+        <div class="phase-title">اختبار حيواني</div>
+        <div class="phase-meta">أسبوع 10–12 · حيوي</div>
+        <div class="phase-desc">تجارب فتح BBB على فئران مع قياس Evans Blue والـ EEG.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">02 / العتاد</div>
+      <h2>المكوّنات التجارية الجاهزة</h2>
+      <p>جميعها متاحة للشراء المباشر — لا حاجة لتصنيع مخصّص في الـ MVP.</p>
+    </div>
+    <div class="parts-grid">
+      <div class="part">
+        <div class="part-icon">🎯</div>
+        <div class="part-name">محوّل فوق صوتي مركّز</div>
+        <div class="part-model">Sonic Concepts H-115 · 500kHz</div>
+        <div class="part-spec">عنصر واحد، تردد 0.5–1 MHz، بؤرة 3–5mm، مناسب لاختراق جمجمة القوارض.</div>
+        <div class="part-price">≈ 9,500 – 19,000 ر.س</div>
+      </div>
+      <div class="part">
+        <div class="part-icon">⚡</div>
+        <div class="part-name">مضخّم قدرة RF</div>
+        <div class="part-model">E&I 1040L / AR 75A250</div>
+        <div class="part-spec">كسب 50dB، خرج ≥ 75W، مطابقة 50Ω. شراء مستعمل يخفّض السعر 40%.</div>
+        <div class="part-price">≈ 11,500 – 27,000 ر.س</div>
+      </div>
+      <div class="part">
+        <div class="part-icon">📡</div>
+        <div class="part-name">مولّد دوال</div>
+        <div class="part-model">Rigol DG1022Z · USB/SCPI</div>
+        <div class="part-spec">حتى 25MHz، Burst Mode، تحكّم برمجي عبر PyVISA.</div>
+        <div class="part-price">≈ 1,900 – 5,700 ر.س</div>
+      </div>
+      <div class="part">
+        <div class="part-icon">🧠</div>
+        <div class="part-name">نظام EEG</div>
+        <div class="part-model">OpenBCI Cyton + Daisy · 16ch</div>
+        <div class="part-spec">16 قناة، 250Hz، 24-bit، اتصال Bluetooth/USB، مفتوح المصدر.</div>
+        <div class="part-price">≈ 3,000 – 5,000 ر.س</div>
+      </div>
+      <div class="part">
+        <div class="part-icon">🖥️</div>
+        <div class="part-name">وحدة المعالجة</div>
+        <div class="part-model">Raspberry Pi 5 8GB / Jetson Orin</div>
+        <div class="part-spec">تشغيل خوارزميات القرار في الوقت الحقيقي مع GPU خفيف للنماذج الذكية.</div>
+        <div class="part-price">≈ 750 – 2,300 ر.س</div>
+      </div>
+      <div class="part">
+        <div class="part-icon">🔬</div>
+        <div class="part-name">Hydrophone + 3D Stage</div>
+        <div class="part-model">Onda HGL-0200 · Velmex</div>
+        <div class="part-spec">قياس الضغط البؤري ومسح Beam Profile ثلاثي الأبعاد.</div>
+        <div class="part-price">≈ 13,500 – 23,000 ر.س</div>
+      </div>
+      <div class="part">
+        <div class="part-icon">📊</div>
+        <div class="part-name">Oscilloscope</div>
+        <div class="part-model">Rigol DS1054Z · 50MHz</div>
+        <div class="part-spec">مراقبة الإشارة الصادرة في الوقت الحقيقي والتحقق من شكل النبضة.</div>
+        <div class="part-price">≈ 1,500 – 3,000 ر.س</div>
+      </div>
+      <div class="part">
+        <div class="part-icon">🧪</div>
+        <div class="part-name">Tissue Phantom</div>
+        <div class="part-model">CIRS 040GSE / Agar محلي</div>
+        <div class="part-spec">نموذج هلامي يحاكي خصائص الدماغ صوتياً للمعايرة قبل التجارب الحيوانية.</div>
+        <div class="part-price">≈ 3,000 – 5,700 ر.س</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">03 / البنية</div>
+      <h2>بنية الحلقة المغلقة البرمجية</h2>
+      <p>خمس طبقات متسلسلة تعمل على Raspberry Pi/Jetson — البيانات تتدفّق من اليمين لليسار.</p>
+    </div>
+    <div class="arch-diagram">
+      <div class="arch-flow">
+        <div class="arch-node cyan">
+          <div class="arch-node-num">L1</div>
+          <div class="arch-node-icon">🧠</div>
+          <div class="arch-node-name">الاقتناء</div>
+          <div class="arch-node-tech">BrainFlow<br>250Hz · 16ch</div>
+        </div>
+        <div class="arch-arrow">←</div>
+        <div class="arch-node cyan">
+          <div class="arch-node-num">L2</div>
+          <div class="arch-node-icon">🔊</div>
+          <div class="arch-node-name">المعالجة</div>
+          <div class="arch-node-tech">MNE-Python<br>Bandpass · ICA</div>
+        </div>
+        <div class="arch-arrow">←</div>
+        <div class="arch-node violet">
+          <div class="arch-node-num">L3</div>
+          <div class="arch-node-icon">🤖</div>
+          <div class="arch-node-name">القرار</div>
+          <div class="arch-node-tech">Threshold + ML<br>scikit-learn</div>
+        </div>
+        <div class="arch-arrow">←</div>
+        <div class="arch-node amber">
+          <div class="arch-node-num">L4</div>
+          <div class="arch-node-icon">⚡</div>
+          <div class="arch-node-name">التحكّم</div>
+          <div class="arch-node-tech">PyVISA + GPIO<br>SCPI Commands</div>
+        </div>
+        <div class="arch-arrow">←</div>
+        <div class="arch-node lime">
+          <div class="arch-node-num">L5</div>
+          <div class="arch-node-icon">🛡️</div>
+          <div class="arch-node-name">السلامة</div>
+          <div class="arch-node-tech">Watchdog<br>Thermal Cutoff</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE SIMULATION -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">04 / المحاكاة</div>
+      <h2>محاكاة مباشرة للحلقة المغلقة</h2>
+      <p>اضغط "تشغيل" لمشاهدة الحلقة كاملة: إشارة EEG → كشف نمط ثيتا → قرار → إطلاق نبضة فوق صوتية على البؤرة المستهدفة. البيانات وهمية لأغراض العرض.</p>
+    </div>
+
+    <div class="disclaimer">
+      هذه محاكاة عرضية ببيانات مولّدة برمجياً — لا تمثّل قياسات حقيقية ولا تُستخدم لأي قرار سريري.
+    </div>
+
+    <div class="sim-container">
+      <div class="sim-header">
+        <div class="sim-title">CLOSED_LOOP.demo · sim_v1.runtime</div>
+        <div class="sim-controls">
+          <button class="btn primary" id="btnRun">▶ تشغيل</button>
+          <button class="btn" id="btnPause">⏸ إيقاف</button>
+          <button class="btn danger" id="btnReset">↺ إعادة</button>
+        </div>
+      </div>
+      <div class="sim-body">
+        <div class="sim-main">
+          <!-- EEG Channels -->
+          <div class="eeg-block">
+            <div class="eeg-label">
+              <span class="channel">CH1 · Frontal (Fp1)</span>
+              <span class="freq">θ-power: <span id="theta1">0.00</span> μV²</span>
+            </div>
+            <canvas id="eeg1"></canvas>
+          </div>
+          <div class="eeg-block">
+            <div class="eeg-label">
+              <span class="channel">CH2 · Central (Cz)</span>
+              <span class="freq">α-power: <span id="alpha2">0.00</span> μV²</span>
+            </div>
+            <canvas id="eeg2"></canvas>
+          </div>
+
+          <!-- Transducer beam -->
+          <div class="transducer-vis">
+            <div class="transducer-vis-label">TRANSDUCER · BEAM_VISUALIZATION</div>
+            <svg class="brain-svg" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid meet">
+              <!-- Brain outline -->
+              <ellipse cx="200" cy="100" rx="120" ry="55" fill="none" stroke="#2a3342" stroke-width="1.5"/>
+              <path d="M 100 100 Q 200 50 300 100" fill="none" stroke="#2a3342" stroke-width="1" stroke-dasharray="2,4"/>
+              <!-- Transducer body -->
+              <rect x="170" y="10" width="60" height="22" rx="4" fill="#161b24" stroke="#4dd4f7" stroke-width="1"/>
+              <text x="200" y="25" text-anchor="middle" fill="#4dd4f7" font-family="JetBrains Mono" font-size="9">TX</text>
+              <!-- Beam cone -->
+              <polygon class="beam-cone" id="beamCone" points="180,32 220,32 210,100 190,100"/>
+              <!-- Focal point -->
+              <circle class="focal-point" id="focalPoint" cx="200" cy="100" r="4"/>
+              <!-- Labels -->
+              <text x="200" y="155" text-anchor="middle" fill="#6b7686" font-family="JetBrains Mono" font-size="9">Target: Hippocampus · 0.4 MPa</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="sim-side">
+          <div class="metrics-row">
+            <div class="metric-tile">
+              <div class="m-label">PULSES FIRED</div>
+              <div class="m-val" id="pulseCount">0</div>
+            </div>
+            <div class="metric-tile">
+              <div class="m-label">LATENCY</div>
+              <div class="m-val" id="latency">—<small>ms</small></div>
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-row">
+              <span class="label">THRESHOLD (θ-power)</span>
+              <span class="val" id="thresholdVal">2.5</span>
+            </div>
+            <input type="range" min="1" max="5" step="0.1" value="2.5" id="thresholdSlider">
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-row">
+              <span class="label">PRESSURE (MPa)</span>
+              <span class="val" id="pressureVal">0.40</span>
+            </div>
+            <input type="range" min="0.2" max="0.6" step="0.05" value="0.4" id="pressureSlider">
+          </div>
+
+          <div class="decision-panel">
+            <div class="decision-row">
+              <span class="key">STATE</span>
+              <span class="val ok" id="stateVal">IDLE</span>
+            </div>
+            <div class="decision-row">
+              <span class="key">SAFETY</span>
+              <span class="val ok" id="safetyVal">OK</span>
+            </div>
+            <div class="decision-row">
+              <span class="key">TX_TEMP</span>
+              <span class="val" id="tempVal">28.4°C</span>
+            </div>
+          </div>
+
+          <div class="logs" id="logs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTS -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">05 / الاختبارات</div>
+      <h2>سيناريوهات الإثبات</h2>
+      <p>مرحلتان متتاليتان — لا يُسمح بالانتقال للحيوان قبل اجتياز المرحلة الهلامية.</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-card-head">
+          <span class="test-badge phase1">المرحلة 1</span>
+          <h3>اختبار النموذج الهلامي</h3>
+        </div>
+        <ol class="test-steps">
+          <li>تجهيز Phantom من Agar 2% + Graphite بكثافة قريبة من نسيج الدماغ.</li>
+          <li>تثبيت Hydrophone على Stage ثلاثي المحاور لمسح ثلاثي الأبعاد لمنطقة البؤرة.</li>
+          <li>إطلاق سلسلة نبضات بمعلمات السلامة وقياس Beam Profile وضغط الذروة.</li>
+          <li>تكرار الإطلاق 100 مرة وقياس ثبات الضغط ودقة الموضع.</li>
+        </ol>
+        <div class="phantom-viz">
+          <canvas id="phantomCanvas" style="height: 140px;"></canvas>
+        </div>
+        <div style="margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-2);">
+          ✓ معيار النجاح: تطابق البؤرة ضمن ±1mm · ثبات الضغط ±10% عبر 100 إطلاق
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="test-card-head">
+          <span class="test-badge phase2">المرحلة 2</span>
+          <h3>التجربة الحيوانية (Sprague-Dawley)</h3>
+        </div>
+        <ol class="test-steps">
+          <li>12 فأر مقسّمة 3 مجموعات: Sham، تحفيز بدون فقاعات، تحفيز كامل.</li>
+          <li>تخدير، حلق، تثبيت Stereotaxic، وتركيب إلكترودات EEG تحت الجلد.</li>
+          <li>حقن Microbubbles + Evans Blue في الوريد الذيلي.</li>
+          <li>تشغيل الحلقة المغلقة لمدّة 120 ثانية واستهداف Hippocampus.</li>
+          <li>التضحية بعد 30 دقيقة، استئصال الدماغ، وقياس امتصاص Evans Blue.</li>
+        </ol>
+        <div style="margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-2);">
+          ✓ معيار النجاح: تركيز Evans Blue في البؤرة فقط · معدّل تكرار ≥ 75% · عدم وجود نزيف
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COST -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">06 / الميزانية</div>
+      <h2>تقدير التكلفة الإجمالية</h2>
+      <p>التكلفة الكاملة للنموذج الأولي بمكوّنات تجارية جاهزة — قابلة للخفض 30–40% بشراء مستعمل.</p>
+    </div>
+    <div class="cost-wrap">
+      <div class="cost-row"><span class="item">محوّل فوق صوتي مركّز + مطابقة الممانعة</span><span class="price-usd">$2,500–5,000</span><span class="price-sar">9,500–19,000 ر.س</span></div>
+      <div class="cost-row"><span class="item">مولّد دوال (Function Generator)</span><span class="price-usd">$500–1,500</span><span class="price-sar">1,900–5,700 ر.س</span></div>
+      <div class="cost-row"><span class="item">مضخّم RF (مستعمل موصى به)</span><span class="price-usd">$3,000–7,000</span><span class="price-sar">11,500–27,000 ر.س</span></div>
+      <div class="cost-row"><span class="item">Hydrophone + Stage ثلاثي المحاور</span><span class="price-usd">$3,500–6,000</span><span class="price-sar">13,500–23,000 ر.س</span></div>
+      <div class="cost-row"><span class="item">OpenBCI Cyton + Daisy + إلكترودات</span><span class="price-usd">$800–1,300</span><span class="price-sar">3,000–5,000 ر.س</span></div>
+      <div class="cost-row"><span class="item">Raspberry Pi 5 / Jetson Orin Nano</span><span class="price-usd">$200–600</span><span class="price-sar">750–2,300 ر.س</span></div>
+      <div class="cost-row"><span class="item">Oscilloscope</span><span class="price-usd">$400–800</span><span class="price-sar">1,500–3,000 ر.س</span></div>
+      <div class="cost-row"><span class="item">Phantoms + مستلزمات معايرة</span><span class="price-usd">$800–1,500</span><span class="price-sar">3,000–5,700 ر.س</span></div>
+      <div class="cost-row"><span class="item">Microbubbles + Evans Blue + مستهلكات</span><span class="price-usd">$600–1,200</span><span class="price-sar">2,300–4,600 ر.س</span></div>
+      <div class="cost-row"><span class="item">فئران + رسوم منشأة حيوانية</span><span class="price-usd">$1,500–3,000</span><span class="price-sar">5,700–11,500 ر.س</span></div>
+      <div class="cost-row"><span class="item">كابلات، موصلات، Enclosure، متفرقات</span><span class="price-usd">$800–1,500</span><span class="price-sar">3,000–5,700 ر.س</span></div>
+      <div class="cost-row total"><span class="item">الإجمالي التقديري</span><span class="price-usd">$14,500–29,000</span><span class="price-sar">55,000–110,000 ر.س</span></div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">07 / الجدول الزمني</div>
+      <h2>خارطة الطريق · 12 أسبوع</h2>
+      <p>عرض الـ Demo التفاعلي الذي ترونه هنا يمكن تجهيزه بنهاية الأسبوع السابع.</p>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="week">أسبوع 1–2</div>
+        <h4>التجميع والتوصيل</h4>
+        <p>شراء وتوصيل المكوّنات. اختبارات أولية للوحدات بشكل منفصل.</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="week">أسبوع 3–4</div>
+        <h4>معايرة المحوّل</h4>
+        <p>قياس البؤرة الصوتية ومطابقة الممانعة وضبط الضغط.</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="week">أسبوع 5–7</div>
+        <h4>الحلقة المغلقة</h4>
+        <p>برمجة دمج EEG ↔ القرار ↔ المحوّل بزمن استجابة &lt; 200ms.</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="week">أسبوع 8–9</div>
+        <h4>Phantom Validation</h4>
+        <p>التحقق من دقة التركيز وتكرار الأداء. ✓ Demo جاهز للمستثمر.</p>
+      </div>
+      <div class="roadmap-item">
+        <div class="week">أسبوع 10–12</div>
+        <h4>التجربة الحيوانية</h4>
+        <p>اختبار فتح BBB على الفئران والحصول على نتائج أولية للنشر.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="arkane">ARKANE AI</div>
+    <p>SonoWave Rx · MVP Build Plan · Interactive Investor Demo · 2026</p>
+  </footer>
+</div>
+
+<script>
+// ============ EEG SIMULATION ============
+const canvas1 = document.getElementById('eeg1');
+const canvas2 = document.getElementById('eeg2');
+const phantomCanvas = document.getElementById('phantomCanvas');
+
+function setupCanvas(c) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = c.getBoundingClientRect();
+  c.width = rect.width * dpr;
+  c.height = rect.height * dpr;
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr, dpr);
+  return { ctx, w: rect.width, h: rect.height };
+}
+
+let sim1 = setupCanvas(canvas1);
+let sim2 = setupCanvas(canvas2);
+let sim3 = setupCanvas(phantomCanvas);
+
+window.addEventListener('resize', () => {
+  sim1 = setupCanvas(canvas1);
+  sim2 = setupCanvas(canvas2);
+  sim3 = setupCanvas(phantomCanvas);
+});
+
+// EEG data buffers
+const BUFFER_SIZE = 200;
+const eeg1Data = new Array(BUFFER_SIZE).fill(0);
+const eeg2Data = new Array(BUFFER_SIZE).fill(0);
+let t = 0;
+let running = false;
+let pulseCount = 0;
+let lastFireTime = 0;
+let thetaBurst = 0; // simulated theta increase
+let thresholdValue = 2.5;
+let pressureValue = 0.4;
+
+const elTheta1 = document.getElementById('theta1');
+const elAlpha2 = document.getElementById('alpha2');
+const elPulseCount = document.getElementById('pulseCount');
+const elLatency = document.getElementById('latency');
+const elState = document.getElementById('stateVal');
+const elSafety = document.getElementById('safetyVal');
+const elTemp = document.getElementById('tempVal');
+const elLogs = document.getElementById('logs');
+const beamCone = document.getElementById('beamCone');
+const focalPoint = document.getElementById('focalPoint');
+
+document.getElementById('thresholdSlider').addEventListener('input', e => {
+  thresholdValue = parseFloat(e.target.value);
+  document.getElementById('thresholdVal').textContent = thresholdValue.toFixed(1);
+});
+document.getElementById('pressureSlider').addEventListener('input', e => {
+  pressureValue = parseFloat(e.target.value);
+  document.getElementById('pressureVal').textContent = pressureValue.toFixed(2);
+});
+
+function log(tag, text, cls) {
+  const line = document.createElement('div');
+  line.className = 'log-line';
+  const ts = new Date().toLocaleTimeString('en-US', {hour12: false}) + '.' + String(Date.now() % 1000).padStart(3, '0');
+  line.innerHTML = `<span class="ts">${ts}</span><span class="tag ${cls}">[${tag}]</span><span>${text}</span>`;
+  elLogs.insertBefore(line, elLogs.firstChild);
+  if (elLogs.children.length > 30) elLogs.removeChild(elLogs.lastChild);
+}
+
+// Generate EEG-like signal
+function eegSample(idx, withBurst) {
+  // Mix of frequencies: delta(2), theta(6), alpha(10), beta(20)
+  const baseTheta = withBurst ? 2.0 + thetaBurst : 0.6;
+  const v =
+    Math.sin(idx * 0.05) * 0.8 +              // delta
+    Math.sin(idx * 0.18) * baseTheta +         // theta (amplified during burst)
+    Math.sin(idx * 0.32) * 0.7 +               // alpha
+    Math.sin(idx * 0.65) * 0.3 +               // beta
+    (Math.random() - 0.5) * 0.6;               // noise
+  return v;
+}
+
+function drawEEG(ctx, data, w, h, color) {
+  ctx.clearRect(0, 0, w, h);
+
+  // Grid
+  ctx.strokeStyle = '#1f2632';
+  ctx.lineWidth = 0.5;
+  for (let i = 0; i < 5; i++) {
+    const y = (h / 5) * i;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+    ctx.stroke();
+  }
+  ctx.setLineDash([2, 4]);
+  ctx.beginPath();
+  ctx.moveTo(0, h/2);
+  ctx.lineTo(w, h/2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Signal
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.5;
+  ctx.shadowBlur = 8;
+  ctx.shadowColor = color;
+  ctx.beginPath();
+  for (let i = 0; i < data.length; i++) {
+    const x = (i / (data.length - 1)) * w;
+    const y = h/2 - data[i] * (h/6);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+}
+
+// Compute simple theta power proxy
+function computeThetaPower(buffer) {
+  let sum = 0;
+  for (let i = 1; i < buffer.length; i++) {
+    sum += Math.abs(buffer[i] - buffer[i-1]) * 0.8;
+  }
+  return (sum / buffer.length).toFixed(2);
+}
+
+function fireTransducer() {
+  const startTime = performance.now();
+  pulseCount++;
+  elPulseCount.textContent = pulseCount;
+  elState.textContent = 'FIRING';
+  elState.className = 'val fire';
+
+  // Animate beam
+  beamCone.classList.remove('active');
+  focalPoint.classList.remove('active');
+  void beamCone.offsetWidth;
+  void focalPoint.offsetWidth;
+  beamCone.classList.add('active');
+  focalPoint.classList.add('active');
+
+  log('EEG', `θ-power exceeded threshold (${thresholdValue.toFixed(1)})`, 'eeg');
+  log('DEC', `decision=FIRE · target=hippocampus`, 'dec');
+  log('TX', `pulse @ ${pressureValue.toFixed(2)} MPa · 10ms · 1Hz`, 'fire');
+
+  const latency = Math.round(120 + Math.random() * 60);
+  elLatency.innerHTML = latency + '<small>ms</small>';
+
+  setTimeout(() => {
+    log('OK', `pulse complete · safety check passed`, 'ok');
+    elState.textContent = 'MONITORING';
+    elState.className = 'val ok';
+  }, 800);
+}
+
+function tick() {
+  if (!running) return;
+
+  t++;
+
+  // Periodically inject theta burst (every ~120 frames)
+  if (t % 130 === 0) {
+    thetaBurst = 3.5;
+    log('EEG', 'theta burst detected · frontal cortex', 'eeg');
+  }
+  thetaBurst *= 0.96; // decay
+
+  // Add new samples
+  eeg1Data.shift();
+  eeg1Data.push(eegSample(t, true));
+  eeg2Data.shift();
+  eeg2Data.push(eegSample(t + 50, false));
+
+  // Compute "powers"
+  const tp = computeThetaPower(eeg1Data);
+  const ap = computeThetaPower(eeg2Data);
+  elTheta1.textContent = tp;
+  elAlpha2.textContent = ap;
+
+  // Decision logic
+  if (parseFloat(tp) > thresholdValue && Date.now() - lastFireTime > 1500) {
+    lastFireTime = Date.now();
+    fireTransducer();
+  }
+
+  // Temperature simulation
+  const temp = 28 + Math.sin(t * 0.02) * 0.6 + (pulseCount * 0.02);
+  elTemp.textContent = temp.toFixed(1) + '°C';
+  if (temp > 35) {
+    elTemp.className = 'val warn';
+    elSafety.textContent = 'WARN';
+    elSafety.className = 'val warn';
+  }
+
+  drawEEG(sim1.ctx, eeg1Data, sim1.w, sim1.h, '#4dd4f7');
+  drawEEG(sim2.ctx, eeg2Data, sim2.w, sim2.h, '#b794ff');
+
+  requestAnimationFrame(tick);
+}
+
+document.getElementById('btnRun').addEventListener('click', () => {
+  if (running) return;
+  running = true;
+  elState.textContent = 'MONITORING';
+  log('SYS', 'closed-loop initialized · 16 channels active', 'ok');
+  log('SYS', 'safety watchdog armed', 'ok');
+  tick();
+});
+
+document.getElementById('btnPause').addEventListener('click', () => {
+  running = false;
+  elState.textContent = 'PAUSED';
+  elState.className = 'val';
+  log('SYS', 'pipeline paused by operator', 'err');
+});
+
+document.getElementById('btnReset').addEventListener('click', () => {
+  running = false;
+  t = 0;
+  pulseCount = 0;
+  elPulseCount.textContent = '0';
+  elLatency.innerHTML = '—<small>ms</small>';
+  elState.textContent = 'IDLE';
+  elState.className = 'val ok';
+  elSafety.textContent = 'OK';
+  elSafety.className = 'val ok';
+  elLogs.innerHTML = '';
+  for (let i = 0; i < BUFFER_SIZE; i++) {
+    eeg1Data[i] = 0;
+    eeg2Data[i] = 0;
+  }
+  drawEEG(sim1.ctx, eeg1Data, sim1.w, sim1.h, '#4dd4f7');
+  drawEEG(sim2.ctx, eeg2Data, sim2.w, sim2.h, '#b794ff');
+});
+
+// Initial empty render
+drawEEG(sim1.ctx, eeg1Data, sim1.w, sim1.h, '#4dd4f7');
+drawEEG(sim2.ctx, eeg2Data, sim2.w, sim2.h, '#b794ff');
+
+// ============ PHANTOM BEAM VISUALIZATION ============
+function drawPhantom() {
+  const { ctx, w, h } = sim3;
+  ctx.clearRect(0, 0, w, h);
+
+  // Phantom container outline
+  ctx.strokeStyle = '#2a3342';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(20, 20, w - 40, h - 40);
+
+  // Transducer on top
+  ctx.fillStyle = '#161b24';
+  ctx.strokeStyle = '#4dd4f7';
+  ctx.fillRect(w/2 - 30, 5, 60, 18);
+  ctx.strokeRect(w/2 - 30, 5, 60, 18);
+  ctx.fillStyle = '#4dd4f7';
+  ctx.font = '10px JetBrains Mono';
+  ctx.textAlign = 'center';
+  ctx.fillText('TX', w/2, 17);
+
+  // Heatmap-like beam (gradient)
+  const cx = w/2;
+  const cy = h - 30;
+  for (let r = 40; r > 0; r--) {
+    const alpha = (1 - r/40) * 0.04;
+    ctx.fillStyle = `rgba(255, 181, 71, ${alpha})`;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Focal point
+  ctx.fillStyle = '#ffb547';
+  ctx.shadowBlur = 12;
+  ctx.shadowColor = '#ffb547';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  // Beam outline
+  ctx.strokeStyle = 'rgba(255, 181, 71, 0.5)';
+  ctx.setLineDash([3, 3]);
+  ctx.beginPath();
+  ctx.moveTo(cx - 18, 23);
+  ctx.lineTo(cx - 4, cy - 4);
+  ctx.moveTo(cx + 18, 23);
+  ctx.lineTo(cx + 4, cy - 4);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Labels
+  ctx.fillStyle = '#6b7686';
+  ctx.font = '10px JetBrains Mono';
+  ctx.textAlign = 'right';
+  ctx.fillText('Phantom (Agar)', w - 26, 35);
+  ctx.textAlign = 'center';
+  ctx.fillText('FWHM ≈ 3mm', cx, cy + 22);
+  ctx.fillText('Peak: ' + pressureValue.toFixed(2) + ' MPa', cx, cy + 35);
+}
+drawPhantom();
+
+// Re-draw phantom when pressure changes
+document.getElementById('pressureSlider').addEventListener('input', drawPhantom);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SonoWave Rx — وثيقة نظام المراقبة والسلامة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1216;
+  --bg2:#10181d;
+  --panel:#121c22;
+  --panel2:#16222a;
+  --line:#243640;
+  --line-soft:#1c2a32;
+  --ink:#e9e4d6;
+  --ink-dim:rgba(233,228,214,.66);
+  --ink-faint:rgba(233,228,214,.42);
+  --teal:#3fc1b3;
+  --teal-deep:#2a8f86;
+  --amber:#e0a84e;
+  --violet:#9b8cf0;
+  --crimson:#d4694f;
+  --danger:#e0584a;
+  --ok:#5fb87a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1200px 600px at 85% -5%, rgba(63,193,179,.07), transparent 60%),
+    radial-gradient(900px 500px at 0% 100%, rgba(224,168,78,.05), transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",sans-serif;
+  font-weight:400;
+  line-height:1.95;
+  font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 26px}
+
+/* ---- classification bar ---- */
+.topbar{
+  border-bottom:1px solid var(--line);
+  background:rgba(8,12,15,.6);
+  backdrop-filter:blur(6px);
+  position:sticky;top:0;z-index:20;
+}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:46px;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--ink-faint)}
+.topbar .left{display:flex;gap:18px;align-items:center}
+.topbar .dot{width:7px;height:7px;border-radius:50%;background:var(--crimson);box-shadow:0 0 10px var(--crimson)}
+.topbar .crit{color:var(--crimson);font-weight:500}
+
+/* ---- header ---- */
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.hero .meta{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;
+  font-size:11px;color:var(--ink-faint);letter-spacing:.1em;margin-bottom:36px}
+.hero .meta span:first-child{color:var(--teal)}
+.hero h1{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:48px;line-height:1.18;
+  letter-spacing:-.5px;margin-bottom:14px}
+.hero h1 .accent{color:var(--teal)}
+.hero .sub{font-size:18px;color:var(--ink-dim);max-width:760px;line-height:1.85}
+.hero .badges{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.badge{padding:6px 14px;border:1px solid var(--line);border-radius:20px;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-dim);letter-spacing:.06em}
+.badge.crit{border-color:rgba(212,105,79,.4);color:var(--crimson)}
+.badge.warn{border-color:rgba(224,168,78,.35);color:var(--amber)}
+
+/* ---- sections ---- */
+section{padding:56px 0;border-bottom:1px solid var(--line-soft)}
+.sec-num{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--teal);
+  letter-spacing:.2em;margin-bottom:14px}
+h2{font-family:"Reem Kufi",sans-serif;font-weight:600;font-size:30px;line-height:1.3;
+  margin-bottom:22px;color:var(--ink)}
+h3{font-family:"Reem Kufi",sans-serif;font-weight:500;font-size:21px;line-height:1.4;
+  margin:32px 0 14px;color:var(--ink)}
+h4{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:16px;
+  margin:18px 0 8px;color:var(--teal)}
+p{margin-bottom:14px;color:var(--ink-dim)}
+p.lead{color:var(--ink);font-size:17px}
+
+/* ---- tables ---- */
+.tbl-wrap{margin:22px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:13px 16px;text-align:right;border-bottom:1px solid var(--line-soft)}
+th{background:var(--panel2);color:var(--teal);font-weight:600;font-family:"Reem Kufi",sans-serif;
+  font-size:13px;letter-spacing:.04em}
+tr:last-child td{border-bottom:none}
+td.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--amber)}
+td.danger{color:var(--danger);font-weight:500}
+td.ok{color:var(--ok);font-weight:500}
+
+/* ---- callout ---- */
+.callout{margin:24px 0;padding:18px 22px;border-right:3px solid var(--teal);
+  background:rgba(63,193,179,.06);border-radius:6px}
+.callout.danger{border-right-color:var(--danger);background:rgba(224,88,74,.07)}
+.callout.warn{border-right-color:var(--amber);background:rgba(224,168,78,.06)}
+.callout .lbl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.15em;
+  color:var(--teal);margin-bottom:6px}
+.callout.danger .lbl{color:var(--danger)}
+.callout.warn .lbl{color:var(--amber)}
+.callout p{margin:0;color:var(--ink)}
+
+/* ---- card grid ---- */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+.card{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.card .ico{width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  border-radius:8px;background:rgba(63,193,179,.12);color:var(--teal);margin-bottom:12px;
+  font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px}
+.card h4{margin-top:0;color:var(--ink);font-size:16px}
+.card p{font-size:14.5px;margin:6px 0 0}
+
+/* ---- AI decision diagram ---- */
+.svg-wrap{margin:28px 0;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:24px;overflow-x:auto}
+.svg-cap{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-faint);
+  text-align:center;letter-spacing:.08em;margin-top:10px}
+
+/* ---- checklist ---- */
+.chk{margin:18px 0}
+.chk-group{margin-bottom:26px}
+.chk-group .ghead{display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  padding-bottom:8px;border-bottom:1px solid var(--line-soft)}
+.chk-group .gnum{font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:13px;
+  background:rgba(224,168,78,.1);padding:3px 8px;border-radius:4px}
+.chk-group .gtitle{font-family:"Reem Kufi",sans-serif;font-size:17px;color:var(--ink)}
+.chk-item{display:flex;gap:14px;padding:9px 0;font-size:15px;color:var(--ink-dim);
+  border-bottom:1px dashed rgba(36,54,64,.5)}
+.chk-item:last-child{border-bottom:none}
+.chk-box{width:18px;height:18px;border:1.5px solid var(--teal);border-radius:3px;flex-shrink:0;
+  margin-top:5px;position:relative}
+.chk-box::after{content:"";position:absolute;inset:2px;background:transparent}
+.chk-item.crit .chk-box{border-color:var(--crimson)}
+.chk-item.crit{color:var(--ink)}
+.chk-code{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-faint);
+  margin-right:auto;align-self:center}
+
+/* ---- footer ---- */
+footer{padding:42px 0 60px;text-align:center;color:var(--ink-faint);font-size:13px}
+footer .brand{font-family:"Reem Kufi",sans-serif;font-size:18px;color:var(--ink);
+  letter-spacing:.04em;margin-bottom:8px}
+footer .mono{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;margin-top:14px}
+
+@media (max-width:720px){
+  .hero h1{font-size:34px}
+  .grid-2{grid-template-columns:1fr}
+  h2{font-size:24px}
+  body{font-size:15.5px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="left">
+      <span class="dot"></span>
+      <span class="crit">CLASSIFIED — INTERNAL R&D</span>
+      <span>ARKANE AI / NEUROTECH DIVISION</span>
+    </div>
+    <div>DOC-SWX-SAFE-002 · REV 1.0</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="meta">
+      <span>// المستند الثاني في سلسلة براءة SonoWave Rx</span>
+      <span>المراقبة والسلامة · TFUS-BBB CLASS III</span>
+    </div>
+    <h1>وثيقة نظام <span class="accent">المراقبة والسلامة</span><br>لجهاز SonoWave Rx</h1>
+    <p class="sub">إطار تشغيلي وتنظيمي يحكم حدود التعرض الصوتي، ومراقبة التكهف والحرارة في الزمن الحقيقي، وآلية القطع الفوري المعتمدة على الذكاء الاصطناعي، لجهاز تعديل عصبي مغلق الحلقة بالموجات فوق الصوتية المركّزة عبر الجمجمة (tFUS) مع إمكانية فتح موضعي للحاجز الدموي الدماغي (BBB).</p>
+    <div class="badges">
+      <span class="badge">IEC 60601-1</span>
+      <span class="badge">IEC 60601-2-37</span>
+      <span class="badge">FDA Track 3 (510(k)/De Novo)</span>
+      <span class="badge crit">CLASS III DEVICE</span>
+      <span class="badge warn">SFDA-MD</span>
+    </div>
+  </div>
+</header>
+
+<!-- ========== SECTION 1 ========== -->
+<section>
+  <div class="wrap">
+    <div class="sec-num">// SECTION 01</div>
+    <h2>المعايير الصوتية الآمنة وحدود التعرض</h2>
+    <p class="lead">يلتزم جهاز SonoWave Rx بإطار متعدد المعايير لحدود الإخراج الصوتي، يجمع بين معايير الإدارة الأمريكية للغذاء والدواء (FDA Track 3) للأجهزة التشخيصية والعلاجية، ومعايير اللجنة الكهروتقنية الدولية IEC 60601-2-37، مع تقييد إضافي يفرضه نمط فتح الحاجز الدموي الدماغي بمساعدة الفقاعات الدقيقة (Microbubble-mediated BBB Opening).</p>
+
+    <h3>1.1 الكثافة الصوتية الزمنية المتوسطة في الذروة المكانية (I<sub>SPTA</sub>)</h3>
+    <p>تُعرَّف I<sub>SPTA</sub> بأنها متوسط الكثافة الصوتية على دورة كاملة من النبض عند النقطة ذات أعلى ضغط مكاني، وتمثل المؤشر الأساسي لتقدير الحمل الحراري التراكمي على الأنسجة العصبية. يحدد الجهاز عتبة تشغيلية صارمة لا يُسمح بتجاوزها تحت أي ظرف.</p>
+
+    <h3>1.2 الكثافة الصوتية النبضية المتوسطة في الذروة المكانية (I<sub>SPPA</sub>)</h3>
+    <p>تمثل I<sub>SPPA</sub> متوسط الكثافة خلال النبضة الفعلية فقط، وتعكس الإجهاد الميكانيكي اللحظي على الأنسجة. وهي المعلمة الأكثر ارتباطاً بإحداث الظواهر الميكانيكية غير الحرارية مثل التكهف.</p>
+
+    <h3>1.3 المؤشر الميكانيكي (MI — Mechanical Index)</h3>
+    <p>يُحسب المؤشر الميكانيكي وفق الصيغة <span style="font-family:'IBM Plex Mono',monospace;color:var(--amber)">MI = P<sub>r.3</sub> / √f<sub>c</sub></span>، حيث P<sub>r.3</sub> هو ضغط الذروة السلبي المخفَّض بمعامل التوهين 0.3 dB/cm·MHz، وf<sub>c</sub> هو التردد المركزي بالميجاهرتز. يمثل MI القياس المرجعي لاحتمال حدوث التكهف القصوري (Inertial Cavitation)، وهو الظاهرة الأكثر خطورة في تطبيقات tFUS-BBB.</p>
+
+    <h3>1.4 عتبة التكهف وحدوده التشغيلية</h3>
+    <p>تُعد ظاهرة التكهف القصوري — وهي الانهيار العنيف للفقاعات الدقيقة — السبب الرئيسي للنزيف الدماغي الميكروسكوبي في تطبيقات BBB. يفرض النظام نافذة تشغيلية ضيقة تسمح بالتكهف المستقر (Stable Cavitation) فقط، ويمنع الانتقال إلى التكهف القصوري.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>المعلمة</th>
+            <th>الحد التشغيلي</th>
+            <th>الحد المطلق (القطع)</th>
+            <th>المرجع المعياري</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>I<sub>SPTA.3</sub></td>
+            <td class="mono">≤ 720 mW/cm²</td>
+            <td class="mono danger">> 800 mW/cm²</td>
+            <td>FDA Track 3</td>
+          </tr>
+          <tr>
+            <td>I<sub>SPPA.3</sub></td>
+            <td class="mono">≤ 190 W/cm²</td>
+            <td class="mono danger">> 210 W/cm²</td>
+            <td>FDA Track 3</td>
+          </tr>
+          <tr>
+            <td>MI (نمط التصوير)</td>
+            <td class="mono">≤ 1.9</td>
+            <td class="mono danger">> 1.9</td>
+            <td>FDA / IEC 60601-2-37</td>
+          </tr>
+          <tr>
+            <td>MI (نمط فتح BBB)</td>
+            <td class="mono">0.30 – 0.45</td>
+            <td class="mono danger">> 0.50</td>
+            <td>إجماع علمي محدود</td>
+          </tr>
+          <tr>
+            <td>ضغط الذروة السلبي P<sub>r</sub></td>
+            <td class="mono">≤ 0.35 MPa</td>
+            <td class="mono danger">> 0.40 MPa</td>
+            <td>بروتوكول داخلي</td>
+          </tr>
+          <tr>
+            <td>الارتفاع الحراري Δθ على فروة الرأس</td>
+            <td class="mono">≤ 1.0 °C</td>
+            <td class="mono danger">> 1.5 °C</td>
+            <td>IEC 60601-2-37</td>
+          </tr>
+          <tr>
+            <td>الارتفاع الحراري Δθ في القشرة</td>
+            <td class="mono">≤ 0.5 °C</td>
+            <td class="mono danger">> 1.0 °C</td>
+            <td>بروتوكول داخلي</td>
+          </tr>
+          <tr>
+            <td>دورة العمل (Duty Cycle)</td>
+            <td class="mono">≤ 5%</td>
+            <td class="mono danger">> 10%</td>
+            <td>بروتوكول داخلي</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout danger">
+      <div class="lbl">⚠ تنبيه تنظيمي حرج</div>
+      <p>لأغراض فتح الحاجز الدموي الدماغي بوجود فقاعات دقيقة (Definity / SonoVue)، يُعتبر تجاوز MI = 0.50 خط أحمر تشغيلياً يستوجب القطع الفوري للنبضة بصرف النظر عن باقي المعلمات، نظراً لعدم خطية العتبة وارتباطها بانهيار الفقاعات.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 2 ========== -->
+<section>
+  <div class="wrap">
+    <div class="sec-num">// SECTION 02</div>
+    <h2>نظام المراقبة في الزمن الحقيقي</h2>
+    <p class="lead">يشتمل النظام على ثلاث طبقات متوازية من المراقبة الفيزيائية تعمل بشكل مستقل ومتزامن، وتُغذي وحدة الذكاء الاصطناعي المركزية بتدفق بيانات مستمر بمعدل عينة لا يقل عن 10 كيلو هرتز لكل قناة.</p>
+
+    <h3>2.1 شبكة استشعار درجة الحرارة على فروة الرأس</h3>
+    <p>تُدمج في الرقعة القابلة للارتداء (Head-Mounted Patch) مصفوفة من حساسات مقاومة حرارية دقيقة (Pt-100 RTD Microsensors) بعدد 12 إلى 16 حساساً موزعة هندسياً حول مصفوفة المحولات، تتميز بدقة قياس ±0.05 °C وزمن استجابة دون 50 مللي ثانية. تعمل الحساسات في وضع تفاضلي يقيس فرق درجة الحرارة بين فروة الرأس وقيمة الأساس قبل بدء النبضة، مما يلغي تأثير درجة حرارة الغرفة وتذبذب الحالة الفيزيولوجية للمريض.</p>
+
+    <h4>المعلمات المراقَبة</h4>
+    <ul style="margin:8px 24px 14px;color:var(--ink-dim)">
+      <li>متوسط درجة الحرارة الموضعية (Δθ<sub>local</sub>) لكل حساس</li>
+      <li>أعلى ارتفاع حراري نقطي (Δθ<sub>peak</sub>) عبر المصفوفة</li>
+      <li>معدل التغير الحراري (dθ/dt) كمؤشر تنبؤي مبكر</li>
+      <li>التوزيع الفضائي للحرارة (Thermal Map) لاكتشاف بؤر التسخين الموضعي</li>
+    </ul>
+
+    <h3>2.2 المراقبة السلبية للتكهف (Passive Cavitation Detection — PCD)</h3>
+    <p>يعتمد النظام على عناصر استقبال مخصصة داخل المصفوفة الطورية تعمل في وضع الاستماع فقط (Receive-Only)، تلتقط الانبعاثات الصوتية الصادرة عن الفقاعات الدقيقة المُحقَنة. يُمرَّر الإشارة المُلتقطة عبر معالجة طيفية فورية باستخدام تحويل فورييه السريع (FFT) لاستخراج البصمات التكهفية المميزة.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="ico">f/2</div>
+        <h4>التوافقيات الفرعية</h4>
+        <p>وجود ذروة طيفية عند نصف التردد الأساسي (Subharmonic) ومضاعفاتها الفردية (3f/2, 5f/2) يدل على تكهف مستقر — وهو النمط المرغوب لفتح BBB.</p>
+      </div>
+      <div class="card">
+        <div class="ico">BB</div>
+        <h4>الانبعاثات عريضة النطاق</h4>
+        <p>ظهور ضوضاء عريضة النطاق (Broadband Noise) خارج التوافقيات يدل على انتقال إلى التكهف القصوري — وهو إنذار حرج يستوجب القطع الفوري.</p>
+      </div>
+      <div class="card">
+        <div class="ico">CD</div>
+        <h4>جرعة التكهف التراكمية</h4>
+        <p>يُحسب تكامل الطاقة التكهفية على مدار الجلسة (Cavitation Dose) لمنع تجاوز العتبة التراكمية المُحدَّدة وفق نموذج الجرعة الميكانيكية.</p>
+      </div>
+      <div class="card">
+        <div class="ico">SCI</div>
+        <h4>مؤشر التكهف المستقر</h4>
+        <p>مؤشر مشتق (Stable Cavitation Index) يجمع بين قوة التوافقيات الفرعية ونسبة الإشارة إلى الضوضاء عريضة النطاق كمقياس مركّب لجودة العتبة التشغيلية.</p>
+      </div>
+    </div>
+
+    <h3>2.3 المراقبة النشطة للتكهف (Active Cavitation Monitoring — ACM)</h3>
+    <p>تعمل المصفوفة الطورية في وضع ثنائي (Dual-Mode) يُمكّنها من إصدار نبضات تصويرية قصيرة منخفضة الطاقة بين نبضات العلاج، تُستخدم لإنشاء خرائط B-Mode عالية الدقة للبؤرة العلاجية والمنطقة المحيطة بها. يكشف هذا الوضع عن:</p>
+    <ul style="margin:8px 24px 14px;color:var(--ink-dim)">
+      <li>التوزيع الفضائي لسحابة الفقاعات الدقيقة وكثافتها الفعلية</li>
+      <li>أي تشوه في شكل البؤرة الصوتية بسبب تشتت الجمجمة الديناميكي</li>
+      <li>المؤشرات المبكرة للنزف الميكروسكوبي عبر تباين الصدى</li>
+      <li>تأكيد فتح BBB الموضعي عبر تتبع توزيع عامل التباين</li>
+    </ul>
+
+    <div class="callout">
+      <div class="lbl">// ملاحظة هندسية</div>
+      <p>يتم تشغيل نمطي PCD وACM بتعاقب زمني مضبوط (Time-Interleaved Multiplexing) ضمن دورة عمل كل 5 مللي ثانية، بحيث لا يتعارضان مع نبضة العلاج ويوفران تغطية مراقبة مستمرة دون نقاط عمياء.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 3 ========== -->
+<section>
+  <div class="wrap">
+    <div class="sec-num">// SECTION 03</div>
+    <h2>نظام الذكاء الاصطناعي للقطع الفوري (AI Watchdog)</h2>
+    <p class="lead">يشتمل النظام على وحدة معالجة لحظية مخصصة (Real-Time Safety Processor) تعمل بمعمارية FPGA منفصلة كهربائياً ومنطقياً عن وحدة التحكم الرئيسية، مما يضمن استقلالية نظام الأمان عن أي عطل برمجي قد يصيب وحدة العلاج. يبلغ زمن الاستجابة الكلي من رصد التجاوز حتى قطع النبضة أقل من 200 ميكروثانية.</p>
+
+    <h3>3.1 معمارية الحلقة المغلقة للسلامة</h3>
+    <p>يتلقى المعالج تدفقات بيانات متوازية من المصادر الثلاثة: الحساسات الحرارية، PCD، وACM. تمر هذه التدفقات عبر طبقتين من اتخاذ القرار:</p>
+
+    <h4>الطبقة الأولى: قواعد عتبية ثابتة (Hard Threshold Logic)</h4>
+    <p>منطق رقمي صلب على مستوى FPGA يقارن كل معلمة بالحد المطلق المُحدَّد في الجدول التنظيمي. أي تجاوز يُفعّل إشارة قطع فورية (Hard-Cut Signal) تُفرغ مضخم RF خلال 50 ميكروثانية وتقطع الطاقة عن المحولات. هذه الطبقة لا تعتمد على الذكاء الاصطناعي وتمثل خط الدفاع الأول غير القابل للتجاوز.</p>
+
+    <h4>الطبقة الثانية: نموذج تعلم آلي تنبؤي (Predictive ML Layer)</h4>
+    <p>شبكة عصبية تلافيفية خفيفة (Lightweight 1D-CNN) مُدرَّبة على مجموعة بيانات تجريبية لنبضات tFUS، تستقبل البصمات الطيفية لـPCD والمنحنيات الحرارية كمدخلات. تتنبأ الشبكة باحتمال انتقال النظام إلى نمط التكهف القصوري خلال نافذة زمنية مستقبلية تبلغ 30 مللي ثانية. إذا تجاوز الاحتمال عتبة 85%، تُصدر الشبكة إشارة قطع وقائي (Soft-Cut Signal) قبل حدوث التجاوز الفعلي.</p>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 880 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <defs>
+          <linearGradient id="gTeal" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stop-color="#3fc1b3"/>
+            <stop offset="100%" stop-color="#2a8f86"/>
+          </linearGradient>
+          <linearGradient id="gAmber" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stop-color="#e0a84e"/>
+            <stop offset="100%" stop-color="#b88838"/>
+          </linearGradient>
+          <linearGradient id="gDanger" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stop-color="#e0584a"/>
+            <stop offset="100%" stop-color="#a83a30"/>
+          </linearGradient>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#3fc1b3"/>
+          </marker>
+          <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#e0584a"/>
+          </marker>
+        </defs>
+
+        <!-- Background grid -->
+        <rect x="0" y="0" width="880" height="360" fill="#10181d"/>
+
+        <!-- Three input streams (right side because RTL flow concept, but SVG keeps LTR coords) -->
+        <g>
+          <rect x="40" y="30" width="170" height="56" rx="8" fill="#16222a" stroke="#243640"/>
+          <text x="125" y="55" text-anchor="middle" fill="#3fc1b3" font-family="Reem Kufi" font-size="13" font-weight="600">حساسات حرارية</text>
+          <text x="125" y="74" text-anchor="middle" fill="#e9e4d6" opacity="0.6" font-family="IBM Plex Mono" font-size="10">16 × RTD Pt-100</text>
+
+          <rect x="40" y="110" width="170" height="56" rx="8" fill="#16222a" stroke="#243640"/>
+          <text x="125" y="135" text-anchor="middle" fill="#3fc1b3" font-family="Reem Kufi" font-size="13" font-weight="600">PCD السلبي</text>
+          <text x="125" y="154" text-anchor="middle" fill="#e9e4d6" opacity="0.6" font-family="IBM Plex Mono" font-size="10">FFT Spectral Analysis</text>
+
+          <rect x="40" y="190" width="170" height="56" rx="8" fill="#16222a" stroke="#243640"/>
+          <text x="125" y="215" text-anchor="middle" fill="#3fc1b3" font-family="Reem Kufi" font-size="13" font-weight="600">ACM النشط</text>
+          <text x="125" y="234" text-anchor="middle" fill="#e9e4d6" opacity="0.6" font-family="IBM Plex Mono" font-size="10">B-Mode Imaging</text>
+        </g>
+
+        <!-- Arrows to safety processor -->
+        <line x1="210" y1="58" x2="290" y2="125" stroke="#3fc1b3" stroke-width="1.5" marker-end="url(#arr)" opacity="0.7"/>
+        <line x1="210" y1="138" x2="290" y2="160" stroke="#3fc1b3" stroke-width="1.5" marker-end="url(#arr)" opacity="0.7"/>
+        <line x1="210" y1="218" x2="290" y2="195" stroke="#3fc1b3" stroke-width="1.5" marker-end="url(#arr)" opacity="0.7"/>
+
+        <!-- Safety processor box -->
+        <rect x="290" y="100" width="220" height="160" rx="10" fill="#121c22" stroke="url(#gTeal)" stroke-width="2"/>
+        <text x="400" y="125" text-anchor="middle" fill="#e9e4d6" font-family="Reem Kufi" font-size="14" font-weight="700">معالج السلامة المستقل</text>
+        <text x="400" y="143" text-anchor="middle" fill="#3fc1b3" font-family="IBM Plex Mono" font-size="10">FPGA · Real-Time</text>
+
+        <!-- Two layers inside -->
+        <rect x="305" y="158" width="190" height="38" rx="6" fill="#16222a" stroke="#243640"/>
+        <text x="400" y="174" text-anchor="middle" fill="#e0a84e" font-family="Reem Kufi" font-size="12" font-weight="600">الطبقة 1 · عتبات صلبة</text>
+        <text x="400" y="189" text-anchor="middle" fill="#e9e4d6" opacity="0.55" font-family="IBM Plex Mono" font-size="9">Hard Threshold · &lt; 50µs</text>
+
+        <rect x="305" y="206" width="190" height="38" rx="6" fill="#16222a" stroke="#243640"/>
+        <text x="400" y="222" text-anchor="middle" fill="#9b8cf0" font-family="Reem Kufi" font-size="12" font-weight="600">الطبقة 2 · CNN تنبؤي</text>
+        <text x="400" y="237" text-anchor="middle" fill="#e9e4d6" opacity="0.55" font-family="IBM Plex Mono" font-size="9">Predictive · 30ms horizon</text>
+
+        <!-- Arrow to decision -->
+        <line x1="510" y1="180" x2="570" y2="180" stroke="#e0584a" stroke-width="2" marker-end="url(#arrR)"/>
+        <text x="540" y="170" text-anchor="middle" fill="#e9e4d6" opacity="0.55" font-family="IBM Plex Mono" font-size="9">OR Gate</text>
+
+        <!-- Cut decision -->
+        <rect x="570" y="155" width="130" height="50" rx="8" fill="url(#gDanger)" stroke="#e0584a"/>
+        <text x="635" y="178" text-anchor="middle" fill="#fff" font-family="Reem Kufi" font-size="13" font-weight="700">قرار القطع</text>
+        <text x="635" y="195" text-anchor="middle" fill="#fff" opacity="0.85" font-family="IBM Plex Mono" font-size="10">CUT-SIGNAL</text>
+
+        <!-- Arrow to RF amplifier -->
+        <line x1="700" y1="180" x2="765" y2="180" stroke="#e0584a" stroke-width="2" marker-end="url(#arrR)"/>
+
+        <!-- RF amp -->
+        <rect x="765" y="155" width="85" height="50" rx="8" fill="#16222a" stroke="#e0584a"/>
+        <text x="807" y="178" text-anchor="middle" fill="#e0584a" font-family="Reem Kufi" font-size="12" font-weight="700">مضخم RF</text>
+        <text x="807" y="194" text-anchor="middle" fill="#e9e4d6" opacity="0.6" font-family="IBM Plex Mono" font-size="9">DISCHARGE</text>
+
+        <!-- Timing legend bottom -->
+        <line x1="40" y1="295" x2="850" y2="295" stroke="#243640" stroke-dasharray="3,3"/>
+        <text x="40" y="318" fill="#3fc1b3" font-family="IBM Plex Mono" font-size="10" font-weight="500">// زمن الاستجابة الكلي</text>
+        <text x="40" y="335" fill="#e9e4d6" opacity="0.65" font-family="IBM Plex Mono" font-size="10">رصد → قرار → تفريغ المضخم ≤ 200µs</text>
+
+        <text x="850" y="318" text-anchor="end" fill="#e0a84e" font-family="IBM Plex Mono" font-size="10" font-weight="500">// المعمارية</text>
+        <text x="850" y="335" text-anchor="end" fill="#e9e4d6" opacity="0.65" font-family="IBM Plex Mono" font-size="10">مستقلة كهربائياً عن وحدة التحكم الرئيسية</text>
+      </svg>
+      <div class="svg-cap">// مخطط 1 — معمارية الحلقة المغلقة لنظام السلامة AI Watchdog</div>
+    </div>
+
+    <h3>3.2 شجرة القرار وتسلسل القطع</h3>
+    <p>عند رصد أي تجاوز، يُنفِّذ المعالج تسلسلاً مُحدَّداً يضمن الإيقاف الآمن للنظام دون إحداث صدمة كهربائية أو ميكانيكية مفاجئة قد تُلحق ضرراً ثانوياً بالمريض:</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>الخطوة</th><th>الإجراء</th><th>زمن التنفيذ</th><th>الوضع الناتج</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>T₀</td><td>رصد تجاوز العتبة</td><td class="mono">0 µs</td><td class="mono">DETECTED</td></tr>
+          <tr><td>T₁</td><td>إصدار إشارة CUT-SIGNAL</td><td class="mono">&lt; 30 µs</td><td class="mono">CUT-ISSUED</td></tr>
+          <tr><td>T₂</td><td>تفريغ مكثفات مضخم RF</td><td class="mono">&lt; 80 µs</td><td class="mono">RF-DISCHARGED</td></tr>
+          <tr><td>T₃</td><td>عزل المحولات كهربائياً</td><td class="mono">&lt; 150 µs</td><td class="mono">ISOLATED</td></tr>
+          <tr><td>T₄</td><td>تأكيد القطع وتسجيل الحدث</td><td class="mono">&lt; 200 µs</td><td class="mono ok">SAFE-STATE</td></tr>
+          <tr><td>T₅</td><td>تنبيه المشغل والمريض</td><td class="mono">&lt; 500 ms</td><td class="mono">ALERT-RAISED</td></tr>
+          <tr><td>T₆</td><td>طلب مراجعة سريرية إجبارية</td><td class="mono">—</td><td class="mono">LOCKED</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <div class="lbl">// قاعدة قفل الجلسة</div>
+      <p>بعد أي حدث قطع، يدخل الجهاز في وضع قفل إجباري (Lockout Mode) لا يُمكن استئناف الجلسة منه إلا بعد مراجعة من قبل الطبيب المسؤول وتسجيل سبب الحادثة وتحليلها ضمن سجل اليقظة الدوائية للجهاز (Device Vigilance Log).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 4 — CHECKLIST ========== -->
+<section>
+  <div class="wrap">
+    <div class="sec-num">// SECTION 04</div>
+    <h2>قائمة الفحص قبل الجلسة العلاجية</h2>
+    <p class="lead">يُلزَم المشغل المعتمد بإكمال قائمة الفحص التالية بترتيبها قبل بدء أي جلسة. لا يسمح النظام بتفعيل وضع العلاج إلا بعد توثيق إكمال جميع البنود إلكترونياً (Mandatory Electronic Sign-off).</p>
+
+    <div class="chk">
+
+      <div class="chk-group">
+        <div class="ghead">
+          <span class="gnum">A</span>
+          <span class="gtitle">التحقق من هوية المريض والمؤشرات السريرية</span>
+        </div>
+        <div class="chk-item"><span class="chk-box"></span>التحقق من هوية المريض بنقطتي تعريف مستقلتين (اسم رباعي + رقم سجل طبي)<span class="chk-code">A-01</span></div>
+        <div class="chk-item"><span class="chk-box"></span>مراجعة الاستطباب السريري المعتمد للجلسة والمنطقة المستهدفة<span class="chk-code">A-02</span></div>
+        <div class="chk-item crit"><span class="chk-box"></span>تأكيد التوقيع على نموذج الموافقة المستنيرة قبل الجلسة بـ24 ساعة على الأقل<span class="chk-code">A-03</span></div>
+        <div class="chk-item"><span class="chk-box"></span>مراجعة موانع الاستعمال (حمل، شظايا معدنية، اضطرابات تخثر، استخدام أدوية مسيلة)<span class="chk-code">A-04</span></div>
+        <div class="chk-item"><span class="chk-box"></span>التحقق من العلامات الحيوية الأساسية وتوثيقها كقيمة أساس<span class="chk-code">A-05</span></div>
+      </div>
+
+      <div class="chk-group">
+        <div class="ghead">
+          <span class="gnum">B</span>
+          <span class="gtitle">معايرة الجهاز والتحقق الذاتي</span>
+        </div>
+        <div class="chk-item crit"><span class="chk-box"></span>إجراء فحص التحقق الذاتي الكامل (Power-On Self-Test) وانتظار حالة GREEN<span class="chk-code">B-01</span></div>
+        <div class="chk-item"><span class="chk-box"></span>التحقق من معايرة المؤشر الميكانيكي MI ضد المرجع المخبري الأخير<span class="chk-code">B-02</span></div>
+        <div class="chk-item"><span class="chk-box"></span>اختبار استجابة الحساسات الحرارية بفحص الحرارة المرجعية<span class="chk-code">B-03</span></div>
+        <div class="chk-item"><span class="chk-box"></span>التحقق من سلامة جميع عناصر مصفوفة المحولات (Element Health Check)<span class="chk-code">B-04</span></div>
+        <div class="chk-item"><span class="chk-box"></span>تأكيد سلامة الاتصال بين معالج السلامة ووحدة التحكم الرئيسية<span class="chk-code">B-05</span></div>
+        <div class="chk-item"><span class="chk-box"></span>التحقق من تاريخ آخر معايرة شاملة وعدم تجاوز فترة الصلاحية<span class="chk-code">B-06</span></div>
+      </div>
+
+      <div class="chk-group">
+        <div class="ghead">
+          <span class="gnum">C</span>
+          <span class="gtitle">التصحيح الصوتي الجمجمي والملاحة العصبية</span>
+        </div>
+        <div class="chk-item"><span class="chk-box"></span>تحميل صور CT للجمجمة الخاصة بالمريض وتأكيد التطابق الزمني (≤ 6 أشهر)<span class="chk-code">C-01</span></div>
+        <div class="chk-item"><span class="chk-box"></span>تحميل صور sMRI الهيكلية وتأكيد توافق الإحداثيات مع الجلسة السابقة<span class="chk-code">C-02</span></div>
+        <div class="chk-item crit"><span class="chk-box"></span>تنفيذ خوارزمية تصحيح تشتت الجمجمة وتأكيد تركيز البؤرة (Focus FWHM ≤ 3 mm)<span class="chk-code">C-03</span></div>
+        <div class="chk-item"><span class="chk-box"></span>التحقق من معايرة نظام التتبع البصري ضد العلامات المرجعية للمريض<span class="chk-code">C-04</span></div>
+        <div class="chk-item"><span class="chk-box"></span>تأكيد إحداثيات الهدف العصبي ومراجعتها مع الطبيب المسؤول<span class="chk-code">C-05</span></div>
+      </div>
+
+      <div class="chk-group">
+        <div class="ghead">
+          <span class="gnum">D</span>
+          <span class="gtitle">إعداد الواجهة والاقتران الصوتي</span>
+        </div>
+        <div class="chk-item"><span class="chk-box"></span>حلاقة منطقة فروة الرأس المستهدفة بالكامل وتنظيفها بالكحول الطبي<span class="chk-code">D-01</span></div>
+        <div class="chk-item"><span class="chk-box"></span>تطبيق جل اقتران صوتي خالٍ من الفقاعات (Degassed Coupling Gel)<span class="chk-code">D-02</span></div>
+        <div class="chk-item crit"><span class="chk-box"></span>التحقق من جودة الاقتران الصوتي عبر اختبار الصدى المرجعي (≥ 95%)<span class="chk-code">D-03</span></div>
+        <div class="chk-item"><span class="chk-box"></span>تثبيت الرقعة على الرأس وتأكيد ثبات الموضع عبر نظام التتبع<span class="chk-code">D-04</span></div>
+        <div class="chk-item"><span class="chk-box"></span>التحقق من اتصال جميع حساسات درجة الحرارة وقراءتها للقيمة الأساس<span class="chk-code">D-05</span></div>
+      </div>
+
+      <div class="chk-group">
+        <div class="ghead">
+          <span class="gnum">E</span>
+          <span class="gtitle">تحضير الفقاعات الدقيقة (في حال نمط فتح BBB)</span>
+        </div>
+        <div class="chk-item"><span class="chk-box"></span>التحقق من تاريخ الصلاحية لقارورة الفقاعات الدقيقة (Definity / SonoVue)<span class="chk-code">E-01</span></div>
+        <div class="chk-item crit"><span class="chk-box"></span>تحضير المحلول وفق البروتوكول المعتمد وتأكيد التركيز الموصى به<span class="chk-code">E-02</span></div>
+        <div class="chk-item"><span class="chk-box"></span>التحقق من سلامة القسطرة الوريدية وعدم وجود انسداد أو تسرب<span class="chk-code">E-03</span></div>
+        <div class="chk-item"><span class="chk-box"></span>تأكيد توقيت بدء الحقن بالتنسيق مع بدء نبضة العلاج<span class="chk-code">E-04</span></div>
+      </div>
+
+      <div class="chk-group">
+        <div class="ghead">
+          <span class="gnum">F</span>
+          <span class="gtitle">أنظمة الطوارئ والاستعداد السريري</span>
+        </div>
+        <div class="chk-item crit"><span class="chk-box"></span>التحقق من جاهزية زر الإيقاف اليدوي الفوري (Hardware E-Stop)<span class="chk-code">F-01</span></div>
+        <div class="chk-item crit"><span class="chk-box"></span>تأكيد توفر طاقم طبي مدرَّب على بُعد لا يتجاوز 30 ثانية من غرفة الجلسة<span class="chk-code">F-02</span></div>
+        <div class="chk-item"><span class="chk-box"></span>التحقق من جاهزية معدات الإنعاش القلبي الرئوي وأدوية الطوارئ<span class="chk-code">F-03</span></div>
+        <div class="chk-item"><span class="chk-box"></span>تأكيد فتح قناة اتصال صوتية ثنائية الاتجاه مع المريض<span class="chk-code">F-04</span></div>
+        <div class="chk-item"><span class="chk-box"></span>تأكيد جاهزية نظام التسجيل المستمر للمعلمات وتشغيل الصندوق الأسود<span class="chk-code">F-05</span></div>
+      </div>
+
+      <div class="chk-group">
+        <div class="ghead">
+          <span class="gnum">G</span>
+          <span class="gtitle">المراجعة النهائية وتفعيل الجلسة</span>
+        </div>
+        <div class="chk-item"><span class="chk-box"></span>مراجعة معلمات الجلسة (التردد، الشدة، دورة العمل، المدة الكلية) ضد البروتوكول<span class="chk-code">G-01</span></div>
+        <div class="chk-item"><span class="chk-box"></span>التحقق من مطابقة العتبات المُحمَّلة للقيم التنظيمية المعتمدة<span class="chk-code">G-02</span></div>
+        <div class="chk-item crit"><span class="chk-box"></span>التوقيع الإلكتروني للطبيب المسؤول قبل الانتقال إلى وضع التشغيل<span class="chk-code">G-03</span></div>
+        <div class="chk-item crit"><span class="chk-box"></span>التوقيع الإلكتروني للمشغل الفني المعتمد بإكمال جميع بنود الفحص<span class="chk-code">G-04</span></div>
+        <div class="chk-item"><span class="chk-box"></span>الانتقال إلى وضع التشغيل بعد عدّ تنازلي مرئي ومسموع مدته 10 ثوان<span class="chk-code">G-05</span></div>
+      </div>
+
+    </div>
+
+    <div class="callout">
+      <div class="lbl">// قاعدة عدم التشغيل</div>
+      <p>أي بند غير مُكتمل أو يحمل علامة استفهام يمنع الجهاز برمجياً من الانتقال إلى وضع التشغيل، ولا يمكن تجاوز هذا القفل بأي صلاحية إدارية. هذا التصميم يضمن عدم وجود مسار التفاف (No-Bypass Policy) ويُعدّ متطلباً تنظيمياً جوهرياً.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CLOSING ========== -->
+<section style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-num">// خلاصة</div>
+    <h2>الخلاصة التنظيمية</h2>
+    <p>تُجسّد هذه الوثيقة منظومة سلامة متعددة الطبقات تجمع بين الحدود الصوتية المُعتمدة دولياً، والمراقبة الفيزيائية المستمرة في الزمن الحقيقي، وآلية القطع المستقلة المعتمدة على الذكاء الاصطناعي، مع قائمة فحص إجبارية قبل الجلسة. تُؤسِّس هذه المنظومة مجتمعةً لمنظور سلامة يتجاوز الالتزام بالحد الأدنى التنظيمي، ويُقدِّم جهاز SonoWave Rx ضمن إطار CLASS III للأجهزة الطبية مع مبررات سلامة موثقة قابلة للتدقيق من قبل FDA وSFDA والجهات التنظيمية الأوروبية تحت لائحة MDR.</p>
+    <p>تُعدّ هذه الوثيقة جزءاً من ملف التقديم التنظيمي الرئيسي (Master Regulatory Submission File) لجهاز SonoWave Rx، وتُقرَأ بالاقتران مع وثيقة هندسة النظام (DOC-SWX-ARCH-001) ووثيقتي التحقق من الأداء السريري وإدارة المخاطر التابعتين لها.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">ARKANE AI · NEUROTECH DIVISION</div>
+  <div>وثيقة داخلية — حقوق الملكية الفكرية محفوظة</div>
+  <div class="mono">DOC-SWX-SAFE-002 · REV 1.0 · ARABIC EDITION</div>
+</footer>
+
+</body>
+</html>
